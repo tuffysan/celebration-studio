@@ -20,7 +20,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p _site
-          cp index.html _site/
+          cp index.html admin.html _site/
+          if [ -f firebase-config.json ]; then cp firebase-config.json _site/; fi
           test -s _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
